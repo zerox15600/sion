@@ -49,4 +49,18 @@ final class MoonShineLayout extends AppLayout
 
         // $colorManager->primary('#00000');
     }
+
+protected function getFooterCopyright(): string
+    {
+        return '© 2025 Suite PymeEdu — Todos los derechos reservados';
+    }
+
+    // Cambia los links del footer (derecha)
+    protected function getFooterMenu(): array
+    {
+        return [
+            'https://tu-sitio.com/privacidad' => 'Privacidad',
+            'https://tu-sitio.com/soporte'    => 'Soporte',
+        ];
+    }
 }
