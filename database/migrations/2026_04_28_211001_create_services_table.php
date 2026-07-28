@@ -15,9 +15,6 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('description')->nullable();
-            $table->decimal('price', 8, 2);
-            $table->string('brand')->nullable();
-            $table->string('model')->nullable();
             $table->timestamps();
         });
     }

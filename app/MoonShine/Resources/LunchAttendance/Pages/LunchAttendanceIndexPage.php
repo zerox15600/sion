@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\MoonShine\Resources\LunchAttendance\Pages;
 
 use MoonShine\Laravel\Pages\Crud\IndexPage;
+use App\MoonShine\Resources\Grade\GradeResource;
 use MoonShine\Contracts\UI\ComponentContract;
 use MoonShine\UI\Components\Table\TableBuilder;
 use MoonShine\Contracts\UI\FieldContract;
@@ -34,11 +35,13 @@ class LunchAttendanceIndexPage extends IndexPage
     {
         return [
             ID::make()->sortable(),
-            BelongsTo::make('Employee', 'employee', resource: EmployeeResource::class)
+            BelongsTo::make('Estudiante', 'employee', resource: EmployeeResource::class)
                 ->sortable(),
-            Date::make('Date', 'date')
+            BelongsTo::make('Grado', 'grade', resource: GradeResource::class)
                 ->sortable(),
-            Checkbox::make('Attended', 'attended')  // 👈 Cambiado
+            Date::make('Fecha', 'date')
+                ->sortable(),
+            Checkbox::make('Asistió', 'attended')  // 👈 Cambiado
                 ->sortable(),
         ];
     }
@@ -57,8 +60,8 @@ class LunchAttendanceIndexPage extends IndexPage
     protected function filters(): iterable
     {
         return [
-            Date::make('Date', 'date'),
-            Checkbox::make('Attended', 'attended'),  // 👈 Cambiado
+            Date::make('Fecha', 'date'),
+            Checkbox::make('Asistió', 'attended'),  // 👈 Cambiado
         ];
     }
 

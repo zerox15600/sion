@@ -15,10 +15,8 @@ use App\MoonShine\Resources\Employee\EmployeeResource;
 use MoonShine\Laravel\Fields\Relationships\BelongsTo;
 use MoonShine\UI\Fields\Date;
 use MoonShine\UI\Fields\Checkbox;
-use MoonShine\UI\Fields\Textarea;
-use MoonShine\UI\Components\Layout\Box;
-use MoonShine\UI\Components\Layout\Column;
-use MoonShine\UI\Components\Layout\Grid;
+use App\MoonShine\Resources\Grade\GradeResource;
+use MoonShine\UI\Fields\Text;
 use Throwable;
 
 
@@ -27,28 +25,15 @@ use Throwable;
  */
 class LunchAttendanceDetailPage extends DetailPage
 {
-    /**
-     * @return list<FieldContract>
-     */
     protected function fields(): iterable
     {
         return [
-            Grid::make([
-                Column::make([
-                    Box::make([
-                        ID::make(),
-                        BelongsTo::make('Employee', 'employee', resource: EmployeeResource::class),
-                        Date::make('Date', 'date'),
-                    ]),
-                ])->columnSpan(6),
-                
-                Column::make([
-                    Box::make([
-                        Checkbox::make('Attended', 'attended'),
-                        Textarea::make('Notes', 'notes'),
-                    ]),
-                ])->columnSpan(6),
-            ]),
+            ID::make(),
+            BelongsTo::make('Grado', 'grade', resource: GradeResource::class),
+            BelongsTo::make('Estudiante', 'employee', resource: EmployeeResource::class),
+            Date::make('Fecha', 'date'),
+            Checkbox::make('Asistió', 'attended'),
+            Text::make('Notas', 'notes'),
         ];
     }
 

@@ -34,9 +34,6 @@ class ServiceIndexPage extends IndexPage
             ID::make(),
             Text::make('Name', 'name'),
             Text::make('Description', 'description')->nullable(),
-            Number::make('Price', 'price')->step(0.01),
-            Text::make('Brand', 'brand')->nullable(),
-            Text::make('Model', 'model')->nullable(),
         ];
     }
 

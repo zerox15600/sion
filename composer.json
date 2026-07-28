@@ -9,7 +9,9 @@
         "php": "^8.2",
         "laravel/framework": "^12.0",
         "laravel/tinker": "^2.10.1",
-        "moonshine/moonshine": "^4.8"
+        "moonshine/moonshine": "^4.8",
+        "spatie/laravel-permission": "^6.25",
+        "sweet1s/moonshine-roles-permissions": "^4.0"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",

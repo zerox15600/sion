@@ -10,6 +10,7 @@ class LunchAttendance extends Model
 {
     protected $fillable = [
         'employee_id',
+        'grade_id',
         'date',
         'attended',
         'notes',
@@ -23,6 +24,11 @@ class LunchAttendance extends Model
     public function employee(): BelongsTo
     {
         return $this->belongsTo(Employee::class);
+    }
+
+    public function grade(): BelongsTo
+    {
+        return $this->belongsTo(Grade::class);
     }
 
     // Scope: Filtrar por fecha
