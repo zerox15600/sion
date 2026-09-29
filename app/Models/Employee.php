@@ -1,5 +1,4 @@
 <?php
-// app/Models/Employee.php
 
 namespace App\Models;
 
@@ -9,19 +8,37 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Employee extends Model
 {
-    protected $fillable = ['name', 'grade_id'];
+    protected $fillable = [
+        'name',
+        'degree_id',  // FK a degrees (11, 10, 9...)
+        'group_id',   // FK a groups (11-1, 11-2...)
+    ];
 
-    public function grade(): BelongsTo
+    // Relación con Degree
+    public function degree(): BelongsTo
     {
-        return $this->belongsTo(Grade::class);
+        return $this->belongsTo(Degree::class);
     }
 
+    // Relación con Group
+    public function group(): BelongsTo
+    {
+        return $this->belongsTo(Group::class);
+    }
+
+    // Relación con asistencias
     public function lunchAttendances(): HasMany
     {
         return $this->hasMany(LunchAttendance::class);
     }
 
-    // Helper: Verificar si asistió al almuerzo hoy
+    // Relación con servicio social
+    public function socialServices(): HasMany
+    {
+        return $this->hasMany(SocialService::class);
+    }
+
+    // Helper: Verificar si asistió hoy
     public function attendedLunchToday(): bool
     {
         return $this->lunchAttendances()
@@ -30,17 +47,15 @@ class Employee extends Model
             ->exists();
     }
 
-    // Helper: Obtener asistencia de una fecha específica
-    public function lunchAttendanceOn($date)
+    // Scope: Filtrar por grado
+    public function scopeByDegree($query, $degreeId)
     {
-        return $this->lunchAttendances()
-            ->whereDate('date', $date)
-            ->first();
+        return $query->where('degree_id', $degreeId);
     }
 
-    // Scope: Filtrar por grado
-    public function scopeByGrade($query, $gradeId)
+    // Scope: Filtrar por grupo
+    public function scopeByGroup($query, $groupId)
     {
-        return $query->where('grade_id', $gradeId);
+        return $query->where('group_id', $groupId);
     }
 }

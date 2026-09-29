@@ -21,6 +21,11 @@ class ServiceResource extends ModelResource
     protected string $model = Service::class;
 
     protected string $title = 'Services';
+
+    protected string $viewPermission = 'services.view';
+protected string $createPermission = 'services.create';
+protected string $updatePermission = 'services.edit';
+protected string $deletePermission = 'services.delete';
     
     /**
      * @return list<class-string<PageContract>>

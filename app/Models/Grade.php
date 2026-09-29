@@ -9,9 +9,15 @@ class Grade extends Model
 {
     protected $fillable = ['grade', 'students_number'];
 
-    // Un Grade tiene muchos Employees
+    // Un Grade tiene muchos Employees (mantener por compatibilidad)
     public function employees(): HasMany
     {
         return $this->hasMany(Employee::class);
+    }
+
+    // NUEVO: También puede tener Groups relacionados
+    public function groups(): HasMany
+    {
+        return $this->hasMany(Group::class);
     }
 }

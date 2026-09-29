@@ -8,27 +8,24 @@ use App\Models\Employee;
 use App\MoonShine\Resources\Employee\Pages\EmployeeIndexPage;
 use App\MoonShine\Resources\Employee\Pages\EmployeeFormPage;
 use App\MoonShine\Resources\Employee\Pages\EmployeeDetailPage;
-use App\MoonShine\Resources\Grade\GradeResource;
+use App\MoonShine\Resources\Degree\DegreeResource;
+use App\MoonShine\Resources\Group\GroupResource;
 use MoonShine\Laravel\Resources\ModelResource;
 use MoonShine\Laravel\Fields\Relationships\BelongsTo;
-use MoonShine\Contracts\Core\PageContract;
 use MoonShine\UI\Fields\ID;
 use MoonShine\UI\Fields\Text;
 
-/**
- * @extends ModelResource<Employee, EmployeeIndexPage, EmployeeFormPage, EmployeeDetailPage>
- */
 class EmployeeResource extends ModelResource
 {
     protected string $model = Employee::class;
-    protected string $title = 'Employees';
-    
-    // Define la columna que se usará como título/representación del modelo
+    protected string $title = 'Estudiantes';
     protected string $column = 'name';
 
-    /**
-     * @return list<PageContract|string>
-     */
+    protected string $viewPermission = 'employees.view';
+protected string $createPermission = 'employees.create';
+protected string $updatePermission = 'employees.edit';
+protected string $deletePermission = 'employees.delete';
+
     protected function pages(): array
     {
         return [
@@ -38,29 +35,29 @@ class EmployeeResource extends ModelResource
         ];
     }
 
-    /**
-     * Campos por defecto del recurso
-     * Estos campos serán usados si no se sobrescriben en las páginas
-     */
     public function fields(): array
     {
         return [
             ID::make()->sortable(),
-            Text::make('Name', 'name')
+            Text::make('Nombre', 'name')
                 ->sortable()
                 ->required(),
-            BelongsTo::make('Grade', 'grade', resource: GradeResource::class)
-                ->required(),
+            BelongsTo::make('Grado', 'degree', resource: DegreeResource::class)
+                ->required()
+                ->searchable(),
+            BelongsTo::make('Grupo', 'group', resource: GroupResource::class)
+                ->required()
+                ->searchable(),
         ];
     }
 
-    /**
-     * Filtros disponibles para el IndexPage
-     */
     public function filters(): array
     {
         return [
-            BelongsTo::make('Grade', 'grade', resource: GradeResource::class)
+            BelongsTo::make('Grado', 'degree', resource: DegreeResource::class)
+                ->nullable()
+                ->searchable(),
+            BelongsTo::make('Grupo', 'group', resource: GroupResource::class)
                 ->nullable()
                 ->searchable(),
         ];

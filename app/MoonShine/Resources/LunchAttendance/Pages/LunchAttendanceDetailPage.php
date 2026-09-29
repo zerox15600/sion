@@ -4,84 +4,29 @@ declare(strict_types=1);
 
 namespace App\MoonShine\Resources\LunchAttendance\Pages;
 
-use MoonShine\Laravel\Pages\Crud\DetailPage;
-use MoonShine\Contracts\UI\ComponentContract;
-use MoonShine\UI\Components\Table\TableBuilder;
-use MoonShine\Contracts\UI\FieldContract;
 use App\MoonShine\Resources\LunchAttendance\LunchAttendanceResource;
-use MoonShine\Support\ListOf;
-use MoonShine\UI\Fields\ID;
+use App\MoonShine\Resources\Degree\DegreeResource;
+use App\MoonShine\Resources\Group\GroupResource;
 use App\MoonShine\Resources\Employee\EmployeeResource;
+use MoonShine\Laravel\Pages\Crud\DetailPage;
 use MoonShine\Laravel\Fields\Relationships\BelongsTo;
+use MoonShine\UI\Fields\ID;
 use MoonShine\UI\Fields\Date;
 use MoonShine\UI\Fields\Checkbox;
-use App\MoonShine\Resources\Grade\GradeResource;
-use MoonShine\UI\Fields\Text;
-use Throwable;
+use MoonShine\UI\Fields\Textarea;
 
-
-/**
- * @extends DetailPage<LunchAttendanceResource>
- */
 class LunchAttendanceDetailPage extends DetailPage
 {
     protected function fields(): iterable
     {
         return [
             ID::make(),
-            BelongsTo::make('Grado', 'grade', resource: GradeResource::class),
+            BelongsTo::make('Grado', 'degree', resource: DegreeResource::class),
+            BelongsTo::make('Grupo', 'group', resource: GroupResource::class),
             BelongsTo::make('Estudiante', 'employee', resource: EmployeeResource::class),
             Date::make('Fecha', 'date'),
             Checkbox::make('Asistió', 'attended'),
-            Text::make('Notas', 'notes'),
-        ];
-    }
-
-    protected function buttons(): ListOf
-    {
-        return parent::buttons();
-    }
-
-    /**
-     * @param  TableBuilder  $component
-     *
-     * @return TableBuilder
-     */
-    protected function modifyDetailComponent(ComponentContract $component): ComponentContract
-    {
-        return $component;
-    }
-
-    /**
-     * @return list<ComponentContract>
-     * @throws Throwable
-     */
-    protected function topLayer(): array
-    {
-        return [
-            ...parent::topLayer()
-        ];
-    }
-
-    /**
-     * @return list<ComponentContract>
-     * @throws Throwable
-     */
-    protected function mainLayer(): array
-    {
-        return [
-            ...parent::mainLayer()
-        ];
-    }
-
-    /**
-     * @return list<ComponentContract>
-     * @throws Throwable
-     */
-    protected function bottomLayer(): array
-    {
-        return [
-            ...parent::bottomLayer()
+            Textarea::make('Notas', 'notes'),
         ];
     }
 }

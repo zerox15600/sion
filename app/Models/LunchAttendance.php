@@ -1,5 +1,4 @@
 <?php
-// app/Models/LunchAttendance.php
 
 namespace App\Models;
 
@@ -10,7 +9,8 @@ class LunchAttendance extends Model
 {
     protected $fillable = [
         'employee_id',
-        'grade_id',
+        'degree_id',  // NUEVO
+        'group_id',   // NUEVO
         'date',
         'attended',
         'notes',
@@ -21,14 +21,22 @@ class LunchAttendance extends Model
         'attended' => 'boolean',
     ];
 
+    // Relación con Employee
     public function employee(): BelongsTo
     {
         return $this->belongsTo(Employee::class);
     }
 
-    public function grade(): BelongsTo
+    // Relación con Degree
+    public function degree(): BelongsTo
     {
-        return $this->belongsTo(Grade::class);
+        return $this->belongsTo(Degree::class);
+    }
+
+    // Relación con Group
+    public function group(): BelongsTo
+    {
+        return $this->belongsTo(Group::class);
     }
 
     // Scope: Filtrar por fecha
@@ -50,10 +58,14 @@ class LunchAttendance extends Model
     }
 
     // Scope: Por grado
-    public function scopeByGrade($query, $gradeId)
+    public function scopeByDegree($query, $degreeId)
     {
-        return $query->whereHas('employee', function($q) use ($gradeId) {
-            $q->where('grade_id', $gradeId);
-        });
+        return $query->where('degree_id', $degreeId);
+    }
+
+    // Scope: Por grupo
+    public function scopeByGroup($query, $groupId)
+    {
+        return $query->where('group_id', $groupId);
     }
 }
